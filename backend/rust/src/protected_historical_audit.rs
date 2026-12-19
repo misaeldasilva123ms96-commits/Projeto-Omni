@@ -815,7 +815,7 @@ mod tests {
         encode(
             &Header::new(Algorithm::HS256),
             &claims,
-            &EncodingKey::from_secret("test-secret".as_bytes()),
+            &EncodingKey::from_secret("test-secret".as_bytes()).expect("non-empty test secret"),
         )
         .expect("jwt")
     }
