@@ -387,7 +387,7 @@ async fn historical_demo_key_is_rejected_by_protected_internal_route() {
     let token = encode(
         &Header::new(Algorithm::HS256),
         &claims,
-        &EncodingKey::from_secret(historical_key.as_bytes()),
+        &EncodingKey::from_secret(historical_key.as_bytes()).expect("non-empty test secret"),
     )
     .expect("encode audit token");
     let state = build_test_state(
