@@ -366,12 +366,8 @@ impl SupabaseAuthConfig {
         validation.set_audience(&[SUPABASE_AUTHENTICATED_AUDIENCE]);
         validation.algorithms = vec![Algorithm::HS256];
 
-        decode::<SupabaseClaims>(
-            token,
-            &DecodingKey::from_secret(self.jwt_secret.as_bytes()),
-            &validation,
-        )
-        .map(|data| data.claims)
+        let decoding_key = DecodingKey::from_secret(self.jwt_secret.as_bytes())?;
+        decode::<SupabaseClaims>(token, &decoding_key, &validation).map(|data| data.claims)
     }
 }
 
@@ -660,7 +656,7 @@ mod tests {
         encode(
             &Header::new(Algorithm::HS256),
             &claims,
-            &EncodingKey::from_secret(secret.as_bytes()),
+            &EncodingKey::from_secret(secret.as_bytes()).expect("non-empty test secret"),
         )
         .expect("encode test jwt")
     }
@@ -694,7 +690,8 @@ mod tests {
         encode(
             &Header::new(Algorithm::HS256),
             &claims,
-            &EncodingKey::from_secret(b"test-only-high-entropy-secret-material"),
+            &EncodingKey::from_secret(b"test-only-high-entropy-secret-material")
+                .expect("non-empty test secret"),
         )
         .expect("encode test jwt")
     }
