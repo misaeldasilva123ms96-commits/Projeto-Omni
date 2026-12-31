@@ -44,7 +44,7 @@
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.118.0",
-    "ajv": "^8.17.1"
+    "ajv": "^8.21.0"
   },
   "devDependencies": {
     "tsx": "^4.23.15"
